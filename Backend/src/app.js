@@ -1,12 +1,20 @@
 import express from "express";
-import router from "./routes/auth.routes";
-const app=express();
+import router from "./routes/auth.routes.js";
+import cookieParser from "cookie-parser"
+import cors from "cors";
+import interviewRouter from "./routes/interview.routes.js";
 
+const app=express();
+app.use(cors({
+    origin:"http://localhost:5173",
+    credentials:true
+}))
 app.use(express.json());
+app.use(cookieParser())
 
 app.get("/",(req,res)=>{
     console.log("connected")
 })
 app.use("/auth",router);
-
+app.use("/interview",interviewRouter)
 export default app;

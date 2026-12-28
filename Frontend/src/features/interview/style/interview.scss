@@ -1,0 +1,947 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.interview-page {
+    min-height: 100vh;
+    padding: 50px 7%;
+    background: #080b12;
+    color: #f8fafc;
+    font-family: Inter, Arial, sans-serif;
+
+    .interview-header {
+        text-align: center;
+        margin-bottom: 32px;
+
+        h1 {
+            font-size: clamp(26px, 3.6vw, 39px);
+            font-weight: 750;
+            margin-bottom: 10px;
+
+            span {
+                background: linear-gradient(90deg, #ec1260, #bb63f6);
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+            }
+        }
+
+        p {
+            color: #9299a8;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+    }
+
+    .interview-form {
+        max-width: 1150px;
+        margin: auto;
+        background: #10151e;
+        border: 1px solid #29313e;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .form-section {
+        padding: 29px;
+        min-width: 0;
+
+        &:first-child {
+            border-right: 1px solid #29313e;
+        }
+    }
+
+    .profile-section {
+        background: #0d141b;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        gap: 10px;
+
+        h2 {
+            font-size: 16px;
+            font-weight: 650;
+            margin: 0;
+        }
+    }
+
+    .heading-icon {
+        color: #ed1763;
+        margin-right: 9px;
+    }
+
+    .required-badge {
+        font-size: 10px;
+        color: #f43f76;
+        background: #381326;
+        padding: 5px 10px;
+        border-radius: 6px;
+    }
+
+    .job-textarea,
+    .self-textarea {
+        width: 100%;
+        resize: vertical;
+        background: #1b2530;
+        border: 1px solid #303b49;
+        border-radius: 10px;
+        color: #f8fafc;
+        padding: 17px;
+        font: inherit;
+        font-size: 13px;
+        line-height: 1.6;
+        outline: none;
+
+        &:focus {
+            border-color: #ec1763;
+        }
+
+        &::placeholder {
+            color: #788391;
+        }
+    }
+
+    .job-textarea {
+        min-height: 405px;
+    }
+
+    .self-textarea {
+        min-height: 112px;
+    }
+
+    .character-count {
+        text-align: right;
+        font-size: 10px;
+        color: #7d8795;
+        margin-top: 8px;
+    }
+
+    .field-group {
+        margin-bottom: 18px;
+    }
+
+    .field-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .optional-text {
+        color: #ec1763;
+        font-size: 10px;
+        margin-left: 7px;
+    }
+
+    .upload-box {
+        min-height: 171px;
+        border: 1px dashed #596477;
+        border-radius: 11px;
+        background: #131c26;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding: 18px;
+        cursor: pointer;
+        text-align: center;
+        transition: 0.2s;
+
+        &:hover {
+            border-color: #ec1763;
+            background: #191b29;
+        }
+
+        strong {
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        small {
+            font-size: 10px;
+            color: #858e9d;
+        }
+    }
+
+    .upload-icon {
+        height: 43px;
+        width: 43px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #ec1763;
+        background: #321426;
+        font-size: 22px;
+    }
+
+    .form-divider {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        color: #77808c;
+        font-size: 11px;
+        margin: 20px 0;
+
+        &::before,
+        &::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #29313e;
+        }
+    }
+
+    .info-box {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 12px;
+        border: 1px solid #303b60;
+        background: #151d34;
+        border-radius: 8px;
+        color: #b5c6e9;
+        font-size: 11px;
+        line-height: 1.5;
+
+        p {
+            margin: 0;
+        }
+    }
+
+    .form-footer {
+        border-top: 1px solid #29313e;
+        padding: 20px 29px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .footer-note {
+        font-size: 11px;
+        color: #8c95a3;
+
+        span:first-child {
+            color: #ed1763;
+            margin-right: 7px;
+        }
+    }
+
+    .generate-button {
+        background: linear-gradient(100deg, #e90050, #d20b75);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 15px 22px;
+        font-size: 13px;
+        font-weight: 650;
+        cursor: pointer;
+        transition: 0.2s;
+
+        &:hover {
+            transform: translateY(-2px);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    .page-footer {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 32px;
+        color: #858e9d;
+        font-size: 11px;
+    }
+}
+
+// Tablet and mobile responsive design
+
+@media (max-width: 850px) {
+    .interview-page {
+        padding: 35px 4%;
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-section:first-child {
+            border-right: none;
+            border-bottom: 1px solid #29313e;
+        }
+
+        .job-textarea {
+            min-height: 280px;
+        }
+
+        .form-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .generate-button {
+            width: 100%;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .interview-page {
+        padding: 25px 15px;
+
+        .form-section {
+            padding: 20px 16px;
+        }
+
+        .section-heading h2 {
+            font-size: 14px;
+        }
+
+        .page-footer {
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+    }
+}
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow-y: hidden;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+.interview-page {
+    height: 100vh;
+    min-height: 0;
+    overflow-y: hidden;
+}
+/* =========================================
+   FIXED SIDEBAR + INDEPENDENT MAIN SCROLL
+========================================= */
+
+.report-dashboard {
+    display: flex;
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+    background: #f7f6fc;
+}
+
+.report-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 232px;
+    min-width: 232px;
+    height: 100vh;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    z-index: 100;
+    flex-shrink: 0;
+}
+
+.report-main {
+    margin-left: 232px;
+
+    width: calc(100% - 232px);
+    min-width: 0;
+    height: 100vh;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* Keep the sidebar stationary */
+.report-sidebar {
+    scrollbar-width: none;
+}
+
+.report-sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+    .report-dashboard {
+        display: block;
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .report-sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+    }
+
+    .report-main {
+        margin-left: 0;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        padding: 18px 12px;
+    }
+}
+/* =========================================
+   MAIN APP LAYOUT
+========================================= */
+
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    overflow: hidden;
+}
+
+.interview-layout {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #080b12;
+}
+
+/* =========================================
+   PERMANENT LEFT SIDEBAR
+========================================= */
+
+.app-sidebar {
+    width: 250px;
+    min-width: 250px;
+    height: 100vh;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: #10151e;
+    color: #f8fafc;
+    border-right: 1px solid #29313e;
+    padding: 24px 16px;
+    z-index: 100;
+}
+
+.app-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 35px;
+}
+
+.app-sidebar-nav button {
+    width: 100%;
+    padding: 13px 14px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #9299a8;
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.app-sidebar-nav button:hover,
+.app-sidebar-nav button.active {
+    background: #321426;
+    color: #f43f76;
+}
+
+.app-sidebar-nav button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.app-sidebar-user {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #29313e;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.interview-content {
+    flex: 1;
+    min-width: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Existing form page inside main content */
+
+.interview-content .interview-page {
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+}
+
+/* =========================================
+   REPORT LIST
+========================================= */
+
+.reports-page {
+    min-height: 100%;
+    padding: 40px;
+    background: #080b12;
+    color: #f8fafc;
+}
+
+.reports-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* =========================================
+   EMBEDDED DASHBOARD
+========================================= */
+
+.embedded-dashboard {
+    display: block !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 100%;
+    overflow: visible !important;
+}
+
+.embedded-dashboard .report-sidebar {
+    display: none !important;
+}
+
+.embedded-dashboard .report-main {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh;
+    margin-left: 0 !important;
+    padding: 30px;
+    overflow: visible !important;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+    .app-sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .reports-page {
+        padding: 25px 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .interview-layout {
+        flex-direction: column;
+    }
+
+    .app-sidebar {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        padding: 12px;
+        overflow: visible;
+    }
+
+    .app-sidebar-nav {
+        flex-direction: row;
+        gap: 5px;
+        margin-top: 15px;
+    }
+
+    .app-sidebar-nav button {
+        padding: 10px 6px;
+        font-size: 11px;
+        text-align: center;
+    }
+
+    .app-sidebar-user {
+        display: none;
+    }
+
+    .interview-content {
+        height: 0;
+        flex: 1;
+        min-height: 0;
+    }
+
+    .embedded-dashboard .report-main {
+        padding: 18px 12px;
+    }
+}
+
+/* =========================================
+   SAVED REPORTS - GLASSMORPHISM
+========================================= */
+
+.saved-reports-page {
+    min-height: 100%;
+    padding: 55px 45px;
+    background:
+        radial-gradient(
+            ellipse at 80% 0%,
+            rgba(116, 52, 190, 0.20),
+            transparent 45%
+        ),
+        #0b0917;
+    color: #fff;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.saved-reports-header {
+    max-width: 1050px;
+    margin: 0 auto 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    h1 {
+        font-size: clamp(28px, 3vw, 40px);
+        margin: 0 0 8px;
+        font-weight: 750;
+
+        span {
+            background: linear-gradient(90deg, #c084fc, #9333ea);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+    }
+
+    p {
+        margin: 0;
+        color: #a5a0b9;
+        font-size: 14px;
+    }
+}
+
+.new-interview-button {
+    padding: 13px 23px;
+    border: 1px solid rgba(210, 160, 255, 0.65);
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(120deg, #9333ea, #6224b5);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 22px rgba(147, 51, 234, 0.3);
+    }
+}
+
+.saved-reports-list {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+}
+
+.saved-report-pill {
+    width: 80%;
+    min-height: 132px;
+    padding: 22px 25px;
+
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1.5fr) minmax(155px, 0.8fr) auto;
+    align-items: center;
+    gap: 22px;
+
+    border: 1px solid rgba(202, 170, 255, 0.23);
+    border-radius: 34px;
+
+    background: linear-gradient(
+        115deg,
+        rgba(130, 105, 175, 0.20),
+        rgba(75, 61, 113, 0.17)
+    );
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.10),
+        0 8px 30px rgba(0, 0, 0, 0.15);
+
+    transition: 0.25s;
+
+    &:hover {
+        border-color: rgba(192, 132, 252, 0.55);
+        background: linear-gradient(
+            115deg,
+            rgba(150, 115, 200, 0.25),
+            rgba(85, 65, 130, 0.22)
+        );
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(92, 45, 150, 0.18);
+    }
+}
+
+.report-icon {
+    width: 66px;
+    height: 66px;
+    border-radius: 19px;
+    display: grid;
+    place-items: center;
+
+    background: rgba(177, 145, 235, 0.12);
+    border: 1px solid rgba(200, 170, 255, 0.12);
+
+    span {
+        font-size: 31px;
+        color: #d8b4fe;
+    }
+}
+
+.report-information {
+    min-width: 0;
+    border-left: 1px solid rgba(200, 180, 255, 0.25);
+    padding-left: 22px;
+
+    h2 {
+        font-size: 19px;
+        font-weight: 700;
+        margin: 0 0 8px;
+        color: #f8f5ff;
+    }
+
+    p {
+        font-size: 13px;
+        line-height: 1.5;
+        color: #c5bfd7;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+.report-meta {
+    min-height: 75px;
+    padding-left: 20px;
+    border-left: 1px solid rgba(200, 180, 255, 0.25);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.match-badge {
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: rgba(16, 185, 129, 0.13);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #a7f3d0;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.report-date {
+    color: #d0c9df;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.view-report-button {
+    padding: 12px 18px;
+    border-radius: 30px;
+    border: 1px solid #b084f5;
+    background: rgba(147, 51, 234, 0.06);
+    color: #e9d5ff;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+
+    span {
+        margin-left: 6px;
+    }
+
+    &:hover {
+        background: rgba(147, 51, 234, 0.25);
+        box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+    }
+}
+
+.no-reports {
+    text-align: center;
+    margin-top: 70px;
+    color: #a5a0b9;
+    font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+    .saved-report-pill {
+        width: 100%;
+        grid-template-columns: 65px minmax(0, 1fr) 145px;
+    }
+
+    .view-report-button {
+        grid-column: 2 / -1;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 650px) {
+    .saved-reports-page {
+        padding: 30px 16px;
+    }
+
+    .saved-reports-header {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 30px;
+    }
+
+    .saved-report-pill {
+        grid-template-columns: 55px minmax(0, 1fr);
+        gap: 15px;
+        padding: 19px;
+        border-radius: 25px;
+    }
+
+    .report-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .report-information {
+        padding-left: 14px;
+
+        h2 {
+            font-size: 16px;
+        }
+    }
+
+    .report-meta {
+        grid-column: 2;
+        border-left: none;
+        padding-left: 14px;
+        min-height: auto;
+    }
+
+    .view-report-button {
+        grid-column: 2;
+        justify-self: start;
+    }
+}
+
+/* =========================================
+   SIDEBAR — MIDNIGHT BLUE + ELECTRIC GREEN
+========================================= */
+
+.app-sidebar {
+    background: linear-gradient(
+        180deg,
+        #0C1522 0%,
+        #101F30 100%
+    );
+    border-right: 1px solid rgba(92, 145, 174, 0.18);
+    color: #F0F7FF;
+}
+
+/* Brand */
+
+.app-sidebar-brand {
+    color: #F0F7FF;
+
+    span {
+        color: #39F5A5;
+    }
+}
+
+/* Navigation */
+
+.app-sidebar-nav button {
+    color: #8FA6B9;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.25s ease;
+
+    &:hover {
+        color: #D9FFF0;
+        background: rgba(35, 115, 100, 0.13);
+    }
+
+    &.active {
+        color: #39F5A5;
+        background: linear-gradient(
+            100deg,
+            rgba(24, 100, 91, 0.35),
+            rgba(20, 45, 67, 0.8)
+        );
+        border: 1px solid rgba(57, 245, 165, 0.32);
+        box-shadow: inset 3px 0 0 #39F5A5;
+    }
+
+    &:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+}
+
+/* Profile section */
+
+.app-sidebar-user {
+    border-top: 1px solid rgba(92, 145, 174, 0.2);
+    color: #E1EDF7;
+}
+
+.app-user-avatar {
+    background: linear-gradient(135deg, #164B50, #167D69);
+    color: #8DFFD0;
+    border: 1px solid rgba(57, 245, 165, 0.3);
+}

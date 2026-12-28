@@ -9,15 +9,15 @@ import TokenBlacklist from "../modal/tokenblacklist.js";
  * @acess private
  */     
 async function registerController(req,res){
-  const {name, password,email}=req.body;
+  const {username, password,email}=req.body;
 
-  if(!name||!password||!email){
+  if(!username||!password||!email){
     return res.json({
         message:"Please provide the all the necssory field"
     })
   }
 
-  const isUserExist=await userModel.findOne({
+  const isUserExist=await userModal.findOne({
     $or:[
         {username},
         {email}
@@ -25,10 +25,11 @@ async function registerController(req,res){
   })
 
   if(isUserExist){
-    return res.json({
-        message:"User already exist"
-    })
-   }
+    return res.status(409).json({
+        success: false,
+        message: "User with this email ID is already registered."
+    });
+}
    const hash=await bcrypt.hash(password,10);
 
    const User=await userModal.create({
@@ -63,19 +64,19 @@ async function loginController(req,res){
 
     const user=await userModal.findOne({email})
 
-    if(!user){
-        return res.json({
-            message:"User not found"
-        })
-    }
+    if (!user) {
+    return res.status(401).json({
+        message: "Invalid email or password"
+    });
+}
 
     const isPasswordMatch=await bcrypt.compare(password,user.password)
     
-    if(!isPasswordMatch){   
-        return res.json({
-            message:"Invalid credentials"
-        })      
-    }
+    if (!isPasswordMatch) {
+    return res.status(401).json({
+        message: "Invalid email or password"
+    });
+}
 
     const token =jwt.sign({
         id:user._id            
@@ -121,17 +122,23 @@ async function logoutController(req,res){
  * @description give info about the current pgged in user
  * @acess private
  */
-async function getMeController(req,res){
-    const user=await userModal.findById(req.user.id);
-    
-    return res.json({
-        message:"User info fetched successfully",
-        user:{
-            id:user._id,
-            username:user.username,
-            email:user.email
-        }   
-    })
+async function getMeController(req, res) {
+    const user = await userModal.findById(req.user.id);
+
+    if (!user) {
+        return res.status(404).json({
+            message: "User not found"
+        });
+    }
+
+    return res.status(200).json({
+        message: "User info fetched successfully",
+        user: {
+            id: user._id,
+            username: user.username,
+            email: user.email
+        }
+    });
 }
 
 
