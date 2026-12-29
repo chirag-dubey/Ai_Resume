@@ -26,6 +26,14 @@ const router = createBrowserRouter([
     path:"/interview",
     element: <Navigate to="/" replace />,
   },
+  {
+    path: "/index.html",
+    element: <Navigate to="/login" replace />,
+},
+{
+    path: "*",
+    element: <Navigate to="/login" replace />,
+}
 ]);
 
 export default router;
