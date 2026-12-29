@@ -1,7 +1,7 @@
 import {createBrowserRouter, RouterProvider,Navigate} from "react-router-dom";
-import Login from "./features/auth/pages/login";
-import Register from "./features/auth/pages/register";
-import Protected from "./features/auth/component/Protected";
+import Login from "./features/auth/pages/Login.jsx";
+import Register from "./features/auth/pages/Register.jsx";
+import Protected from "./features/auth/component/Protected.jsx";
 
 import InterviewFormUI from "./features/interview/pages/interview.jsx";
 
