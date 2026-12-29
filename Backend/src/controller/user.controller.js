@@ -42,7 +42,12 @@ async function registerController(req,res){
     {expiresIn:"1d"}
    )
 
-   res.cookie("token",token)
+   res.cookie("token", token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    maxAge: 24 * 60 * 60 * 1000
+});
 
    return res.json({
     message:"User created sucessfully",
@@ -82,7 +87,12 @@ async function loginController(req,res){
         id:user._id            
     },process.env.JWT_SECRET,{expiresIn:"1d"})
 
-     res.cookie("token",token)
+     res.cookie("token", token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    maxAge: 24 * 60 * 60 * 1000
+});
 
      return res.json({
         message:"User logged in sucessfully",
@@ -111,7 +121,11 @@ async function logoutController(req,res){
    const decoded = jwt.verify(token,process.env.JWT_SECRET);
    const blacklistedToken=await TokenBlacklist.create({token});
     req.user=decoded;
-   res.clearCookie("token");
+   res.clearCookie("token", {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none"
+});
    return res.json({
     message:"User logged out successfully"
    })
