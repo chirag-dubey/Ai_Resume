@@ -12,9 +12,9 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser())
 
-app.get("/",(req,res)=>{
-    console.log("connected")
-})
+app.get("/", (req, res) => {
+    res.status(200).send("Backend is running successfully");
+});
 app.use("/auth",router);
 app.use("/interview",interviewRouter)
 export default app;
